@@ -1,0 +1,11 @@
+https://example.com/
+GET
+200 OK
+text/html; charset=utf-8
+
+The response from example.com has a Content-Type of text/html because it returns a rendered webpage for a browser, whereas jsonplaceholder.typicode.com has a Content-Type of application/json because it returns structured raw data from an API [0.1.6, 0.1.7].
+
+Step 3:
+1. Status code for jsonplaceholder.typicode.com/posts/9999: 404 (Not Found)
+2. Comparison with example.com/nothing-here: Both requests return a 404 status code, but jsonplaceholder returns an empty JSON object ({}) with Content-Type application/json, whereas example.com returns an HTML "404 - Not Found" webpage with Content-Type text/html.
+3. Week 3 stylesheet test: Misspelling style.css caused the browser to load the HTML document (200) while failing to load the missing CSS file (404), leaving the page unstyled until the filename was fixed.
