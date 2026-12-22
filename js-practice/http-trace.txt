@@ -1,11 +1,29 @@
-https://example.com/
-GET
-200 OK
-text/html; charset=utf-8
+CSAE 104 - Lab 4: HTTP trace
+Student: Arjay M. Ventura
 
-The response from example.com has a Content-Type of text/html because it returns a rendered webpage for a browser, whereas jsonplaceholder.typicode.com has a Content-Type of application/json because it returns structured raw data from an API [0.1.6, 0.1.7].
+Step 1. First request for https://example.com
+    Request URL:       https://example.com/
+    Request Method:    GET
+    Status Code:       200 OK
+    Content-Type:      text/html; charset=utf-8
 
-Step 3:
-1. Status code for jsonplaceholder.typicode.com/posts/9999: 404 (Not Found)
-2. Comparison with example.com/nothing-here: Both requests return a 404 status code, but jsonplaceholder returns an empty JSON object ({}) with Content-Type application/json, whereas example.com returns an HTML "404 - Not Found" webpage with Content-Type text/html.
-3. Week 3 stylesheet test: Misspelling style.css caused the browser to load the HTML document (200) while failing to load the missing CSS file (404), leaving the page unstyled until the filename was fixed.
+Step 2. https://jsonplaceholder.typicode.com/posts/1
+    Content-Type:      application/json; charset=utf-8
+    Difference from example.com: example.com has a Content-Type of text/html because it sends an HTML webpage meant to be rendered visually by a 
+    browser, whereas jsonplaceholder.typicode.com/posts/1 has a Content-Type of application/json because it sends raw structured data from an API.
+
+
+ QUESTIONS
+
+1. What are the method, status code and Content-Type of the first request for
+   https://example.com?
+   The method is GET, the status code is 200 (OK), and the Content-Type is
+   text/html; ; charset=utf-8
+
+2. What status code do you get for https://jsonplaceholder.typicode.com/posts/9999,
+   and what does it mean?
+   404 (Not Found) The server received the request properly, but the specific resource requested (post ID 9999) does not exist on the server.
+
+3. Why does a browser make several requests to show one page?
+    A browser first downloads the main HTML document, and then as it reads that HTML from top to bottom, it makes separate HTTP requests for 
+    every linked external file needed to render the page such as CSS stylesheets, JavaScript files, images, and fonts.
